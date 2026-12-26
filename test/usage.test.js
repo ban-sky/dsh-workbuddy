@@ -45,8 +45,8 @@ function usageBlock(overrides = {}) {
 }
 
 test('defaultUsagePath prefers DSH_HOME', () => {
-  assert.equal(defaultUsagePath({ DSH_HOME: '/srv/dsh' }, '/home/u'), '/srv/dsh/.workbuddy-usage.json')
-  assert.equal(defaultUsagePath({}, '/home/u'), '/home/u/.dsh/.workbuddy-usage.json')
+  assert.equal(defaultUsagePath({ DSH_HOME: '/srv/dsh' }, '/home/u'), join('/srv/dsh', '.workbuddy-usage.json'))
+  assert.equal(defaultUsagePath({}, '/home/u'), join('/home/u', '.dsh', '.workbuddy-usage.json'))
 })
 
 test('readCounters keeps only known fields and floors at zero', () => {

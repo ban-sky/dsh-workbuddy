@@ -38,16 +38,14 @@ jobs:
       - name: Verify the packed file list
         shell: bash
         run: |
-          tar -tzf dist/*.tgz | sort
-          tar -tzf dist/*.tgz | grep -q 'package/index.js'
-          tar -tzf dist/*.tgz | grep -q 'package/cordis.patch.yml'
-          tar -tzf dist/*.tgz | grep -q 'package/locale/zh.json'
-          tar -tzf dist/*.tgz | grep -q 'package/icon.svg'
-          tar -tzf dist/*.tgz | grep -q 'package/client.js'
-          tar -tzf dist/*.tgz | grep -q 'package/lib/http.js'
-          tar -tzf dist/*.tgz | grep -q 'package/lib/token-store.js'
-          tar -tzf dist/*.tgz | grep -q 'package/lib/jwt.js'
-          tar -tzf dist/*.tgz | grep -q 'package/lib/oauth.js'
+          # List once: piping tar into grep -q kills tar with SIGPIPE under pipefail.
+          tar -tzf dist/*.tgz > "$RUNNER_TEMP/pkg.list"
+          sort "$RUNNER_TEMP/pkg.list"
+          for entry in package/index.js package/cordis.patch.yml package/locale/zh.json \
+                       package/icon.svg package/client.js package/lib/http.js \
+                       package/lib/token-store.js package/lib/jwt.js package/lib/oauth.js; do
+            grep -qx "$entry" "$RUNNER_TEMP/pkg.list"
+          done
 
       - uses: actions/upload-artifact@v4
         with:

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.12.1 — 2026-12-26
+
+- **CI fix for Windows and the packed-file check.** The `defaultUsagePath` test
+  now uses `path.join()` so Windows backslashes match; the CI tar listing is
+  written to a file before `grep -q`, avoiding `SIGPIPE` on Linux under
+  `pipefail`.
+
 ## 0.12.0 — 2026-12-26
 
 - **DSH 0.3.0-rc.5 support.** `engines.dsh` now covers the 0.3.0 release

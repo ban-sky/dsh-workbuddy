@@ -43,7 +43,7 @@ DSH Agent 循环
 推荐从 Release 安装：
 
 ```sh
-dsh plugin --profile web add ./ban-sky-dsh-workbuddy-0.12.0.tgz
+dsh plugin --profile web add ./ban-sky-dsh-workbuddy-0.12.1.tgz
 ```
 
 从源码安装：
