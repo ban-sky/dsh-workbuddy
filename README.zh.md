@@ -34,7 +34,8 @@ DSH Agent 循环
 
 ## 环境要求
 
-- DSH `0.2.x`，Node.js 22+。
+- DSH `0.2.x` 与 `0.3.0-rc.5`（CI 以 `0.3.0-rc.5` 验证），Node.js 22+（DSH `0.3.0-rc.5` 本身要求 Node 24.22.3+ 或 26.13.1+）。
+- 支持 Linux、macOS 与 Windows 宿主（无需 Git for Windows，插件只通过 HTTPS 访问 WorkBuddy）。
 - 一个 WorkBuddy 账号（中国站 `codebuddy.cn` 或国际站 `workbuddy.ai`）。DSH 所在服务器无需安装 WorkBuddy 桌面端。
 
 ## 安装
@@ -42,7 +43,7 @@ DSH Agent 循环
 推荐从 Release 安装：
 
 ```sh
-dsh plugin --profile web add ./ban-sky-dsh-workbuddy-0.11.1.tgz
+dsh plugin --profile web add ./ban-sky-dsh-workbuddy-0.12.0.tgz
 ```
 
 从源码安装：
@@ -152,7 +153,7 @@ npm run build   # dist/*.tgz + sha256
 
 代码结构：`lib/token-store.js`（多账号 0600 文件）、`lib/accounts.js`（设备标识与按账号节流）、`lib/credits.js`（积分接口）、`lib/usage.js`（按账号累计 token 与积分）、`lib/credentials.js`（当前账号的 token 与刷新）、`lib/oauth.js`（网页登录）、`lib/catalog-source.js`（在线目录与优惠）、`lib/promotions.js`（时段与徽章）、`lib/http.js`（设置页路由）、`lib/shim.js`（本地代理）、`lib/adapter.js`（DSH provider）、`client.js`（侧边栏面板、模型表与用量卡）。
 
-GitHub Actions 在 Node 22/24 上跑测试，并在打 tag 时发布 Release。
+GitHub Actions 在 Ubuntu、macOS 与 Windows（Node 24）上跑测试与构建，并在打 tag 时发布 Release。
 
 ## 许可证
 

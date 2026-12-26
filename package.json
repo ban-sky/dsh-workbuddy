@@ -1,11 +1,11 @@
 {
   "name": "@ban-sky/dsh-workbuddy",
-  "version": "0.11.1",
+  "version": "0.12.0",
   "description": "WorkBuddy / CodeBuddy models in DeepSeek Harness: browser sign-in, live model catalog, credit balance, welfare and daily check-in rewards, multi-account isolation, token usage statistics, and a DSH Go panel.",
   "type": "module",
   "engines": {
     "node": ">=22",
-    "dsh": ">=0.2.1-rc.5 <0.3.0-0"
+    "dsh": ">=0.2.1-rc.5 <0.4.0-0"
   },
   "icon": "./icon.svg",
   "main": "index.js",
@@ -98,15 +98,15 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.5",
-    "@deepseek-ai/dsh-llm": "^0.2.1-rc.5",
-    "@deepseek-ai/dsh-llm-pi-ai": "^0.2.1-rc.5",
+    "@deepseek-ai/dsh-llm": "^0.2.1-rc.5 || >=0.3.0-rc.5 <0.4.0-0",
+    "@deepseek-ai/dsh-llm-pi-ai": "^0.2.1-rc.5 || >=0.3.0-rc.5 <0.4.0-0",
     "@deepseek-ai/schemastery": "^3.18.5"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.0.5",
-    "@deepseek-ai/dsh-llm": "0.2.1-rc.5",
-    "@deepseek-ai/dsh-llm-pi-ai": "0.2.1-rc.5",
-    "@deepseek-ai/schemastery": "3.18.5"
+    "@deepseek-ai/cordis": "4.2.1",
+    "@deepseek-ai/dsh-llm": "0.3.0-rc.5",
+    "@deepseek-ai/dsh-llm-pi-ai": "0.3.0-rc.5",
+    "@deepseek-ai/schemastery": "3.20.1"
   },
   "license": "MIT",
   "author": "ban-sky",

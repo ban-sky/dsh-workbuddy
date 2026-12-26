@@ -13,7 +13,7 @@
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
@@ -96,6 +96,6 @@ const tarball = readdirSync(dist)
 if (tarball === undefined) fail('npm pack produced no tarball')
 
 const digest = createHash('sha256').update(readFileSync(tarball)).digest('hex')
-writeFileSync(`${tarball}.sha256`, `${digest}  ${tarball.split('/').pop()}\n`)
+writeFileSync(`${tarball}.sha256`, `${digest}  ${basename(tarball)}\n`)
 console.log(`build: ${tarball}`)
 console.log(`build: sha256 ${digest}`)

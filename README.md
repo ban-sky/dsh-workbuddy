@@ -34,7 +34,8 @@ Credits come straight from the `usage.credit` field WorkBuddy returns with every
 
 ## Requirements
 
-- DSH `0.2.x`, Node.js 22+.
+- DSH `0.2.x` and `0.3.0-rc.5` (tested against `0.3.0-rc.5` in CI), Node.js 22+ (DSH `0.3.0-rc.5` itself needs Node 24.22.3+ or 26.13.1+).
+- Works on Linux, macOS and Windows hosts (Git for Windows is not required; the plugin only talks HTTPS to WorkBuddy).
 - A WorkBuddy account (China `codebuddy.cn` or International `workbuddy.ai`). No WorkBuddy desktop installation is required on the DSH host.
 
 ## Install
@@ -42,7 +43,7 @@ Credits come straight from the `usage.credit` field WorkBuddy returns with every
 From a release asset (recommended):
 
 ```sh
-dsh plugin --profile web add ./ban-sky-dsh-workbuddy-0.11.1.tgz
+dsh plugin --profile web add ./ban-sky-dsh-workbuddy-0.12.0.tgz
 ```
 
 From source:
@@ -152,7 +153,7 @@ npm run build   # dist/*.tgz + sha256
 
 Layout: `lib/credentials.js` (saved token + refresh), `lib/oauth.js` (browser login), `lib/catalog-source.js` (live catalog + promotions), `lib/promotions.js` (windows and badges), `lib/token-store.js` (0600 file), `lib/usage.js` (per-account token and credit counters), `lib/http.js` (settings route), `lib/shim.js` (loopback proxy), `lib/adapter.js` (DSH provider), `client.js` (the sidebar panel with the model table and usage card).
 
-GitHub Actions runs tests on Node 22/24 and publishes tagged releases.
+GitHub Actions runs tests and builds on Ubuntu, macOS and Windows with Node 24, and publishes tagged releases.
 
 ## License
 

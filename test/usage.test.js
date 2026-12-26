@@ -160,7 +160,7 @@ test('ledger persists with mode 0600 and reloads', () => {
   first.record({ accountId: 'a1', model: 'deepseek-v4-flash', usage: usageBlock() })
   first.flush()
   const info = statSync(path)
-  assert.equal(info.mode & 0o777, 0o600)
+  if (process.platform !== 'win32') assert.equal(info.mode & 0o777, 0o600)
   const document = JSON.parse(readFileSync(path, 'utf8'))
   assert.equal(document.version, USAGE_VERSION)
   assert.equal(document.accounts.a1.requests, 1)

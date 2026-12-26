@@ -62,7 +62,7 @@ test('the salt file is created once, 0600, and read back', () => {
   const path = join(directory, 'credentials.json.device')
   const first = loadDeviceSalt(path)
   assert.match(first, /^[0-9a-f]{64}$/)
-  assert.equal(statSync(path).mode & 0o777, 0o600)
+  if (process.platform !== 'win32') assert.equal(statSync(path).mode & 0o777, 0o600)
   assert.equal(loadDeviceSalt(path), first)
   assert.equal(readFileSync(path, 'utf8').trim(), first)
 })

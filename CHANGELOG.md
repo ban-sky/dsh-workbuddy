@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.12.0 — 2026-12-26
+
+- **DSH 0.3.0-rc.5 support.** `engines.dsh` now covers the 0.3.0 release
+  candidates (`>=0.2.1-rc.5 <0.4.0-0`), and the `@deepseek-ai/dsh-llm` /
+  `@deepseek-ai/dsh-llm-pi-ai` peer ranges accept `0.3.0-rc.5`. Dev dependencies
+  moved to `cordis 4.2.1`, `schemastery 3.20.1` and the rc.5 LLM packages so CI
+  tests the adapter against the new runtime.
+- **macOS and Windows host support.** `chmodSync` calls on the token store and
+  device salt are best-effort (Windows has no POSIX modes); the usage page keeps
+  the macOS title-bar clearance only when the sidebar is a drawer and the window
+  is not fullscreen; the build script derives the `.sha256` file name with
+  `basename()` instead of splitting on `/`; platform-specific mode assertions in
+  the tests are skipped on Windows.
+- CI now runs on Ubuntu, macOS and Windows (Node 24) and checks the packed file
+  list with `shell: bash`.
+
 ## 0.11.1 — 2026-11-25
 
 - **Fixed the panel rendering blank when signed in.** The check-in card passed its

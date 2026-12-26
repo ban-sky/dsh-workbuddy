@@ -420,7 +420,7 @@ window.__ModuleLoader__.load({
 .wb-content{max-width:1040px;margin:0 auto;padding:0 clamp(20px,3.4vw,44px) 56px}
 @media(max-width:640px){.wb-content{padding:0 16px 40px}}
 .wb-heading{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:14px 20px;margin-bottom:20px;padding-top:30px;padding-bottom:18px;border-bottom:.5px solid var(--dsw-alias-border-l4)}
-[data-platform=darwin] .wb-heading{padding-top:calc(30px + var(--dsh-frame-top-clearance,0px))}
+[data-platform=darwin]:not([data-fullscreen]) [data-sidebar-drawer] .wb-heading{padding-top:calc(30px + var(--dsh-frame-top-clearance,0px))}
 .wb-heading-main{display:flex;align-items:center;gap:14px;min-width:0}
 .wb-mark{width:42px;height:42px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:13px;background:var(--dsw-alias-interactive-bg-hover,rgba(0,0,0,.05));color:var(--dsw-alias-label-primary);box-shadow:inset 0 0 0 .5px var(--dsw-alias-border-l4)}
 .wb-heading-text{min-width:0}

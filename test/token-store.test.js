@@ -31,11 +31,11 @@ function makeStore() {
 test('default path lives under DSH_HOME', () => {
   assert.equal(
     defaultTokenStorePath({ DSH_HOME: '/tmp/dsh-home' }, '/home/user'),
-    '/tmp/dsh-home/.workbuddy-credentials.json',
+    join('/tmp/dsh-home', '.workbuddy-credentials.json'),
   )
   assert.equal(
     defaultTokenStorePath({}, '/home/user'),
-    '/home/user/.dsh/.workbuddy-credentials.json',
+    join('/home/user', '.dsh', '.workbuddy-credentials.json'),
   )
 })
 
@@ -71,7 +71,7 @@ test('saves a 0600 file and reads it back', () => {
   const { store, path } = makeStore()
   const record = store.save({ token: 'secret-token', uid: 'u-1', enterpriseId: 'e-1', domain: 'www.codebuddy.cn' })
   assert.equal(record.token, 'secret-token')
-  assert.equal(statSync(path).mode & 0o777, 0o600)
+  if (process.platform !== 'win32') assert.equal(statSync(path).mode & 0o777, 0o600)
   const document = JSON.parse(readFileSync(path, 'utf8'))
   assert.equal(document.version, 3)
   assert.equal(document.activeId, record.id)
