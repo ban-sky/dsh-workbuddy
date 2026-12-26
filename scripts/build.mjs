@@ -87,7 +87,15 @@ for (const required of [...sources, 'locale/zh.json', 'icon.svg', 'README.md', '
 }
 
 mkdirSync(dist, { recursive: true })
-execFileSync(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['pack', '--ignore-scripts', '--pack-destination', dist], { cwd: root, stdio: 'inherit' })
+// Under `npm run build`, run npm's own CLI with the current Node process.
+// Node refuses to spawn `npm.cmd` without a shell on Windows (EINVAL), and a
+// shell would make argument quoting depend on the host.
+const npmCli = process.env.npm_execpath
+execFileSync(
+  npmCli === undefined ? (process.platform === 'win32' ? 'npm.cmd' : 'npm') : process.execPath,
+  [...(npmCli === undefined ? [] : [npmCli]), 'pack', '--ignore-scripts', '--pack-destination', dist],
+  { cwd: root, stdio: 'inherit', shell: npmCli === undefined && process.platform === 'win32' },
+)
 
 const tarball = readdirSync(dist)
   .filter((name) => name.endsWith('.tgz'))

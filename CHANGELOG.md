@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.2 — 2026-12-26
+
+- **Windows build fix.** `scripts/build.mjs` runs npm's CLI (`npm_execpath`)
+  through the current Node process instead of spawning `npm.cmd`, which Node
+  refuses to spawn without a shell on Windows (`EINVAL`).
+
 ## 0.12.1 — 2026-12-26
 
 - **CI fix for Windows and the packed-file check.** The `defaultUsagePath` test
